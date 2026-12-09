@@ -1,0 +1,68 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier un participant{% endblock %}
+
+{% block body %}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+
+        <div class="mb-4">
+            <h2 class="page-title mb-1">Modifier le participant</h2>
+            <p class="text-muted">Mettez à jour les informations de {{ participant.nomParticipant }}.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-body p-4">
+
+                {{ form_start(form) }}
+
+                <div class="mb-3">
+                    {{ form_label(form.nomParticipant, 'Nom complet') }}
+                    {{ form_widget(form.nomParticipant, {'attr': {'class': 'form-control'}}) }}
+                    {{ form_errors(form.nomParticipant) }}
+                </div>
+
+                <div class="mb-3">
+                    {{ form_label(form.email, 'Adresse email') }}
+                    {{ form_widget(form.email, {'attr': {'class': 'form-control'}}) }}
+                    {{ form_errors(form.email) }}
+                </div>
+
+                <div class="mb-3">
+                    {{ form_label(form.bornAt, 'Date de naissance') }}
+                    {{ form_widget(form.bornAt, {'attr': {'class': 'form-control'}}) }}
+                    {{ form_errors(form.bornAt) }}
+                </div>
+
+                <div class="form-check mb-3">
+                    {{ form_widget(form.isOrganisateur, {'attr': {'class': 'form-check-input'}}) }}
+                    {{ form_label(form.isOrganisateur, 'Est organisateur', {'label_attr': {'class': 'form-check-label'}}) }}
+                    {{ form_errors(form.isOrganisateur) }}
+                </div>
+
+                <div class="mb-4">
+                    {{ form_label(form.event, 'Événement associé') }}
+                    {{ form_widget(form.event, {'attr': {'class': 'form-select'}}) }}
+                    {{ form_errors(form.event) }}
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-save"></i> Enregistrer les modifications
+                    </button>
+
+                    <a href="{{ path('participant_index') }}" class="btn btn-outline-secondary">
+                        Annuler
+                    </a>
+                </div>
+
+                {{ form_end(form) }}
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

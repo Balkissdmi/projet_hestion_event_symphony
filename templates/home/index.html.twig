@@ -1,0 +1,44 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Espace utilisateur{% endblock %}
+
+{% block body %}
+
+<div class="mb-4">
+    <h2 class="page-title mb-1">Espace utilisateur</h2>
+    <p class="text-muted">Bienvenue {{ app.user.userIdentifier }}.</p>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-body p-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="fw-bold mb-0"><i class="bi bi-calendar3 text-primary"></i> Événements</h5>
+                    <span class="badge bg-primary fs-6">{{ eventsCount }}</span>
+                </div>
+                <p class="text-muted">Consultez la liste des événements, recherchez ou ajoutez un nouvel événement.</p>
+                <a href="{{ path('event_index') }}" class="btn btn-primary">
+                    Voir les événements
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-body p-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="fw-bold mb-0"><i class="bi bi-people text-success"></i> Participants</h5>
+                    <span class="badge bg-success fs-6">{{ participantsCount }}</span>
+                </div>
+                <p class="text-muted">Gérez les participants inscrits aux différents événements.</p>
+                <a href="{{ path('participant_index') }}" class="btn btn-success">
+                    Voir les participants
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

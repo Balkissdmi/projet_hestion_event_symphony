@@ -1,0 +1,109 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Gestion des événements{% endblock %}
+
+{% block body %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="page-title mb-1">Gestion des événements</h2>
+        <p class="text-muted">Consultez et gérez vos événements.</p>
+    </div>
+
+    <a href="{{ path('event_add') }}" class="btn btn-primary">
+        <i class="bi bi-plus-circle"></i> Ajouter un événement
+    </a>
+</div>
+
+<div class="card mb-4">
+    <div class="card-body">
+        {{ form_start(form, {'attr': {'class': 'row g-2 align-items-center'}}) }}
+            <div class="col-md-8">
+                {{ form_widget(form.critere, {'attr': {'class': 'form-control'}}) }}
+            </div>
+            <div class="col-md-auto">
+                {{ form_widget(form.Valider, {'attr': {'class': 'btn btn-primary'}}) }}
+            </div>
+            <div class="col-md-auto">
+                <a href="{{ path('event_index') }}" class="btn btn-outline-secondary">
+                    <i class="bi bi-arrow-counterclockwise"></i> Réinitialiser
+                </a>
+            </div>
+        {{ form_end(form) }}
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Image</th>
+                        <th>Nom</th>
+                        <th>Lieu</th>
+                        <th>Date</th>
+                        <th>Coût</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                {% for event in events %}
+                    <tr>
+                        <td>{{ event.id }}</td>
+                        <td>
+                            {% if event.image %}
+                                <img src="{{ asset('uploads/events/' ~ event.image) }}"
+                                     width="65" height="55"
+                                     style="object-fit:cover;border-radius:8px;"
+                                     alt="Image événement">
+                            {% else %}
+                                <span class="text-muted">Aucune image</span>
+                            {% endif %}
+                        </td>
+                        <td class="fw-semibold">{{ event.nomEvent }}</td>
+                        <td>{{ event.lieu }}</td>
+                        <td>{{ event.dateAt|date('d/m/Y') }}</td>
+                        <td>{{ event.cout }} DT</td>
+                        <td>
+                            <a href="{{ path('event_show', {'id': event.id}) }}"
+                               class="btn btn-sm btn-info text-white"
+                               title="Voir">
+                                <i class="bi bi-eye"></i>
+                            </a>
+
+                            <a href="{{ path('event_editAll', {'id': event.id}) }}"
+                               class="btn btn-sm btn-warning"
+                               title="Modifier">
+                                <i class="bi bi-pencil"></i>
+                            </a>
+
+                            <form method="post"
+                                  action="{{ path('event_delete', {'id': event.id}) }}"
+                                  class="d-inline"
+                                  onsubmit="return confirm('Voulez-vous supprimer cet événement et ses participants ?');">
+                                <input type="hidden" name="_token"
+                                       value="{{ csrf_token('delete' ~ event.id) }}">
+
+                                <button class="btn btn-sm btn-danger" title="Supprimer">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="7" class="text-center text-muted py-4">
+                            Aucun événement disponible.
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

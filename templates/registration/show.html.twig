@@ -1,0 +1,44 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Détails du compte{% endblock %}
+
+{% block body %}
+
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+
+        <div class="mb-4 text-center">
+            <h2 class="page-title mb-1">Détails du compte</h2>
+            <p class="text-muted">Votre compte a été enregistré.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-body p-4 text-center">
+                <div class="rounded-circle bg-primary text-white d-inline-flex
+                            justify-content-center align-items-center mb-3"
+                     style="width:72px;height:72px;font-size:28px;">
+                    <i class="bi bi-person-check"></i>
+                </div>
+
+                <h4 class="mb-2">{{ user.email }}</h4>
+                <div class="mb-4">
+                    {% for role in user.roles %}
+                        <span class="badge bg-secondary">{{ role }}</span>
+                    {% endfor %}
+                </div>
+
+                <div class="d-flex justify-content-center gap-2">
+                    <a href="{{ path('app_login') }}" class="btn btn-primary">
+                        <i class="bi bi-box-arrow-in-right"></i> Se connecter
+                    </a>
+                    <a href="{{ path('event_index') }}" class="btn btn-outline-secondary">
+                        <i class="bi bi-calendar3"></i> Événements
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

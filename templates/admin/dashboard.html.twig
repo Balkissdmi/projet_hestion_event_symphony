@@ -1,0 +1,93 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Espace administrateur{% endblock %}
+
+{% block body %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="page-title mb-1">Espace administrateur</h2>
+        <p class="text-muted">Tableau de bord — {{ app.user.userIdentifier }}</p>
+    </div>
+
+    <div class="d-flex gap-2">
+        <a href="{{ path('event_add') }}" class="btn btn-primary">
+            <i class="bi bi-plus-circle"></i> Nouvel événement
+        </a>
+        <a href="{{ path('participant_add') }}" class="btn btn-outline-primary">
+            <i class="bi bi-person-plus"></i> Nouveau participant
+        </a>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body p-4 d-flex justify-content-between align-items-center">
+                <div>
+                    <p class="text-muted mb-1">Total Événements</p>
+                    <h3 class="fw-bold mb-0">{{ eventsCount }}</h3>
+                </div>
+                <i class="bi bi-calendar-event fs-1 text-primary"></i>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body p-4 d-flex justify-content-between align-items-center">
+                <div>
+                    <p class="text-muted mb-1">Total Participants</p>
+                    <h3 class="fw-bold mb-0">{{ participantsCount }}</h3>
+                </div>
+                <i class="bi bi-people fs-1 text-success"></i>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Événement</th>
+                        <th>Lieu</th>
+                        <th>Date</th>
+                        <th>Participants</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for event in events %}
+                    <tr>
+                        <td>{{ event.id }}</td>
+                        <td class="fw-semibold">{{ event.nomEvent }}</td>
+                        <td>{{ event.lieu }}</td>
+                        <td>{{ event.dateAt|date('d/m/Y') }}</td>
+                        <td><span class="badge bg-primary">{{ event.participants|length }}</span></td>
+                        <td>
+                            <a href="{{ path('event_show', {'id': event.id}) }}" class="btn btn-sm btn-info text-white">
+                                <i class="bi bi-eye"></i>
+                            </a>
+                            <a href="{{ path('event_editAll', {'id': event.id}) }}" class="btn btn-sm btn-warning">
+                                <i class="bi bi-pencil"></i>
+                            </a>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="6" class="text-center text-muted py-4">
+                            Aucun événement disponible.
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
